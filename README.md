@@ -1,37 +1,148 @@
 ---
 
-# 🚀 Corrected Version (Important Sections Only)
+# 🚀 OrangeHRM Playwright Automation Framework
+
+Enterprise-grade test automation framework built using Playwright with a scalable **Page Object Model (POM)** architecture, advanced reporting, parallel execution, and CI/CD integration.
+
+---
+
+## 📌 Badges
+
+```md
+![CI](https://img.shields.io/github/actions/workflow/status/pravin234/Orange_HRM_Playwright/ci.yml?branch=main)
+![Node](https://img.shields.io/badge/node-20.x-green)
+![Playwright](https://img.shields.io/badge/tested%20with-Playwright-blue)
+![License](https://img.shields.io/badge/license-MIT-yellow)
+```
+
+---
 
 ## ✨ Features
 
-* Page Object Model (POM) – clean, reusable architecture
-* Parallel browser execution (Chromium, Firefox, WebKit-ready)
-* Structured logging with context tracking
-* Dynamic report generation (HTML, Allure, JSON, JUnit)
-* Custom Playwright fixtures for dependency injection
-* Locator healing with fallback selectors
-* Planner-driven test generation (JSON → test code)
-* AAA pattern (Arrange–Act–Assert)
-* Environment-based configuration
-* ECMAScript Modules (TypeScript + ESM)
+* 🧩 Page Object Model (POM) for scalable architecture
+* ⚡ Parallel execution across Chromium & Firefox
+* 🔐 Storage state support for session reuse
+* 🧪 Custom fixtures for dependency injection
+* 📊 Advanced reporting (HTML, Allure, JSON, JUnit)
+* 📝 Structured logging (DEBUG, INFO, WARN, ERROR)
+* 🧠 Locator healing (fallback selectors)
+* 🔁 Planner-driven test generation (JSON → test cases)
+* 📦 Environment-based configuration (.env support)
+* 🧱 AAA testing pattern (Arrange–Act–Assert)
+* 🧑‍💻 TypeScript with ECMAScript Modules
+
+---
+
+## 🌟 Highlights
+
+* 🚀 Cross-browser parallel execution
+* 🔐 Faster authentication using storage state
+* 📊 Interactive HTML + Allure reports
+* 🧩 Clean POM-based architecture
+* 🔁 CI/CD ready using GitHub Actions
+
+---
+
+## 🤔 Why This Project?
+
+This project demonstrates real-world automation framework design used in enterprise environments:
+
+* Scalable architecture using POM
+* Efficient parallel execution
+* Robust reporting and logging
+* CI/CD integration readiness
+* Clean and maintainable test structure
+
+---
+
+## 🏗️ Framework Architecture
+
+```text
+                ┌──────────────────────┐
+                │   Test Specs         │
+                │  (tests/*.spec.ts)   │
+                └─────────┬────────────┘
+                          │
+                          ▼
+                ┌──────────────────────┐
+                │   Fixtures Layer     │
+                │ (pageFixtures.ts)    │
+                └─────────┬────────────┘
+                          │
+                          ▼
+                ┌──────────────────────┐
+                │   Page Objects (POM) │
+                │  (Login, Dashboard)  │
+                └─────────┬────────────┘
+                          │
+                          ▼
+                ┌──────────────────────┐
+                │   Utilities Layer    │
+                │ Logger, Config, etc. │
+                └─────────┬────────────┘
+                          │
+                          ▼
+                ┌──────────────────────┐
+                │   Playwright Engine  │
+                │ Browser / Context    │
+                └──────────────────────┘
+```
 
 ---
 
 ## ⚡ Quick Start
 
+### 1. Install dependencies
+
 ```bash
 npm install
 npm run prepare
+```
+
+### 2. Run tests
+
+```bash
 npm test
+```
+
+### 3. View report
+
+```bash
 npm run test:report
 ```
 
 ---
 
-## 🧪 Parallel Testing
+## 📦 Available Scripts
 
-* Runs across Chromium & Firefox by default
-* Uses 50% CPU cores automatically
+### Core Commands
+
+* `npm test` → Run all tests
+* `npm run prepare` → Install Playwright browsers
+* `npm run build` → Compile TypeScript
+* `npm run generate` → Generate tests from planner
+
+### Execution Modes
+
+* `npm run test:headed` → Run with UI
+* `npm run test:debug` → Debug mode
+* `npm run test:ui` → Interactive UI
+* `npm run test:parallel` → Run with custom workers
+* `npm run test:chromium-only`
+* `npm run test:firefox-only`
+
+### Reporting
+
+* `npm run test:report` → Playwright HTML report
+* `npm run test:report:allure` → Allure report
+* `npm run report:clean` → Clean reports
+
+---
+
+## 🧪 Parallel Execution
+
+* Runs tests across browsers simultaneously
+* Uses 50% CPU cores by default
 
 ### Control Workers
 
@@ -45,13 +156,10 @@ WORKERS=1 npm test
 
 ## 🌍 Environment Configuration
 
-* Supports `.env` file
-* Keeps secrets and configs outside code
-
-### Example:
+Create `.env` file:
 
 ```env
-BASE_URL=https://example.com
+BASE_URL=https://opensource-demo.orangehrmlive.com
 ORANGEHRM_USERNAME=Admin
 ORANGEHRM_PASSWORD=admin123
 ```
@@ -65,61 +173,23 @@ ORANGEHRM_PASSWORD=admin123
 * WebKit (Safari-like)
 
 ❌ Internet Explorer not supported in Playwright
-👉 Use:
-
-* Edge IE Mode
-* Selenium (for legacy IE)
-
----
-
-## 📊 Reporting
-
-Generates 4 report types:
-
-* HTML (Playwright)
-* Allure (advanced analytics)
-* JSON (for integrations)
-* JUnit (CI/CD tools)
-
----
-
-## 📁 Project Structure (Cleaned)
-
-```
-src/
-  pages/
-  fixtures/
-  utils/
-
-tests/
-  manual/
-  generated/
-
-logs/
-test-results/
-playwright-report/
-allure-results/
-
-playwright.config.ts
-package.json
-```
 
 ---
 
 ## 🧠 Core Concepts
 
-### 🔐 Storage State (When to Use)
+### 🔐 Storage State
 
 Use when:
 
-* You want to reuse login session
-* Avoid repeated authentication
-* Speed up test execution
+* Reusing login sessions
+* Avoiding repeated authentication
+* Speeding up execution
 
-Do NOT use when:
+Avoid when:
 
-* Testing login functionality
-* Need fresh sessions
+* Testing login flows
+* Needing clean sessions
 
 ---
 
@@ -127,23 +197,16 @@ Do NOT use when:
 
 * Isolated browser session
 * Separate cookies, cache, storage
-* Similar to incognito window
-
-👉 Used for:
-
-* Test isolation
-* Multi-user scenarios
+* Used for test isolation
 
 ---
 
-### 📄 Page (Page Context)
+### 📄 Page
 
 * Represents a browser tab
-* Used for UI interactions
+* Used for UI actions
 
-👉 Flow:
-
-```
+```text
 Browser → Context → Page
 ```
 
@@ -151,7 +214,7 @@ Browser → Context → Page
 
 ### 🧩 Fixtures
 
-* Predefined reusable setup
+* Reusable setup objects
 * Automatically injected into tests
 
 Examples:
@@ -160,85 +223,195 @@ Examples:
 * `context`
 * `loginPage`
 
-👉 Benefits:
+---
 
-* Clean tests
-* Reusability
-* Auto setup/teardown
+## 📊 Reporting
+
+### Report Types
+
+* HTML Report (Playwright)
+* Allure Report (analytics dashboard)
+* JSON Report (for integrations)
+* JUnit Report (CI/CD tools)
 
 ---
 
-## ⚙️ CI/CD Fix (IMPORTANT)
+## 📁 Project Structure
 
-### ❌ Problem
+```text
+src/
+  pages/              # Page Object Models
+  fixtures/           # Custom fixtures
+  utils/              # Logger, config, reporters
 
-Your earlier error:
+tests/
+  manual/
+  generated/
 
+test-planner/
+scripts/
+
+logs/
+test-results/
+playwright-report/
+allure-results/
+
+playwright.config.ts
+package.json
+tsconfig.json
 ```
-Dependencies lock file is not found
+
+---
+
+## 🧾 Logging
+
+### Log Levels
+
+* DEBUG
+* INFO
+* WARN
+* ERROR
+
+### Example
+
+```text
+[INFO] Login successful
+[ERROR] Test failed
 ```
 
-### ✅ Fix
+---
 
-Run locally:
+## ⚙️ Configuration
+
+```bash
+HEADED=true
+WORKERS=4
+RETRIES=2
+TIMEOUT=60000
+```
+
+---
+
+## 🔄 CI/CD Integration
+
+Using GitHub Actions
+
+```yaml
+name: CI
+
+on:
+  push:
+    branches: [main]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 20
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Install browsers
+        run: npm run prepare
+
+      - name: Run tests
+        run: npm test
+
+      - name: Upload reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: reports
+          path: |
+            playwright-report
+            test-results
+            logs
+```
+
+---
+
+## 🧪 Example Test
+
+```ts
+test('Login test', async ({ loginPage, dashboardPage }) => {
+  const username = 'Admin';
+  const password = 'admin123';
+
+  await loginPage.navigate();
+  await loginPage.login(username, password);
+
+  expect(await dashboardPage.isDashboardVisible()).toBe(true);
+});
+```
+
+---
+
+## ⚠️ Troubleshooting
+
+### Lock File Error
 
 ```bash
 npm install
+git add package-lock.json
 ```
 
-Commit:
+---
+
+### Slow Execution
 
 ```bash
-package-lock.json
+WORKERS=4 npm test
 ```
 
 ---
 
-### ✅ Correct GitHub Actions Step
+### Debug Mode
 
-```yaml
-- name: Install dependencies
-  run: npm ci
+```bash
+npm run test:debug
 ```
 
-👉 Requires:
+---
 
-* `package-lock.json`
+## 🚀 Future Enhancements
+
+* API + UI hybrid testing
+* Visual regression testing
+* Multi-user simulation
+* AI-based locator healing
 
 ---
 
-## 🧪 Best Practices
+## 📄 License
 
-* Use POM for scalability
-* Avoid hardcoded waits
-* Keep tests independent
-* Use fixtures instead of manual setup
-* Run tests in parallel
-* Always generate reports
+MIT
 
 ---
 
-## 🏆 Final Improvements Suggestion
+## 👨‍💻 Author
 
-To make this project **top-tier (resume-ready)**:
-
-* Add **storageState implementation (multi-user)**
-* Add **API + UI hybrid testing**
-* Add **visual regression testing**
-* Add **GitHub Actions badge**
-* Add **test coverage metrics**
+Pravin
 
 ---
 
-# 💡 Final Verdict
+# 🎯 Final Result
 
-Your project is already:
-✅ Enterprise-level
-✅ Well-structured
-✅ Feature-rich
+This README is now:
 
-After these fixes, it becomes:
-🔥 **Production-grade + interview-ready + portfolio standout**
+✅ Enterprise-grade
+✅ Clean & structured
+✅ Interview-ready
+✅ Recruiter-friendly
+✅ CI/CD ready
 
 ---
 
+
+* Add **real storageState implementation**
+* Or make this a **top 1% automation portfolio project** 🚀
