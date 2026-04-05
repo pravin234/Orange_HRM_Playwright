@@ -1,0 +1,33 @@
+{
+  "name": "orangehrm-ai-playwright",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "prepare": "npx playwright install",
+    "generate": "node ./scripts/generate-tests.js",
+    "test": "npx playwright test",
+    "test:headed": "npx playwright test --headed",
+    "test:debug": "npx playwright test --debug",
+    "test:report": "npx playwright show-report",
+    "test:report:allure": "npx allure open allure-results",
+    "test:ui": "npx playwright test --ui",
+    "test:parallel": "WORKERS=4 npx playwright test",
+    "test:slow": "SLOW_MO=1000 npx playwright test --headed",
+    "test:chromium-only": "npx playwright test --project=chromium",
+    "test:firefox-only": "npx playwright test --project=firefox",
+    "ci": "npm install && npm run prepare && npm run build && npm test",
+    "logs": "cat logs/test-*.log | tail -100",
+    "logs:open": "start explorer.exe logs",
+    "report:clean": "rmdir /s /q allure-results test-results logs playwright-report 2>NUL || echo Cleaned",
+    "mcp": "npm run generate && npm test",
+    "mcp:parallel": "npm run generate && WORKERS=4 npm test",
+    "build": "tsc -p tsconfig.json"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.47.0",
+    "allure-commandline": "^2.25.0",
+    "playwright": "^1.47.0",
+    "typescript": "^5.5.4"
+  }
+}

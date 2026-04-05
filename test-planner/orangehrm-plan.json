@@ -1,0 +1,54 @@
+{
+  "project": "OrangeHRM Demo",
+  "baseUrl": "https://opensource-demo.orangehrmlive.com",
+  "tests": [
+    {
+      "title": "Login with default credentials",
+      "steps": [
+        { "action": "goto", "url": "/web/index.php/auth/login" },
+        {
+          "action": "fill",
+          "target": "input[name='username']",
+          "value": "Admin"
+        },
+        {
+          "action": "fill",
+          "target": "input[name='password']",
+          "value": "admin123"
+        },
+        { "action": "click", "target": "button[type='submit']" },
+        {
+          "action": "expect",
+          "target": "h6:has-text('Dashboard')",
+          "state": "visible"
+        }
+      ]
+    },
+    {
+      "title": "Open My Info and verify page title",
+      "steps": [
+        { "action": "goto", "url": "/web/index.php/auth/login" },
+        {
+          "action": "fill",
+          "target": "input[name='username']",
+          "value": "Admin"
+        },
+        {
+          "action": "fill",
+          "target": "input[name='password']",
+          "value": "admin123"
+        },
+        { "action": "click", "target": "button[type='submit']" },
+        {
+          "action": "click",
+          "target": "a[href='/web/index.php/pim/viewMyDetails']"
+        },
+        {
+          "action": "expect",
+          "target": "h6:has-text(\"Personal Details\")",
+          "state": "visible"
+        }
+      ]
+    }
+  ]
+}
