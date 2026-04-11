@@ -2,44 +2,34 @@ name: CI
 
 on:
   push:
-    branches:
-      - main
-  pull_request:
-    branches:
-      - main
+    branches: [main]
 
 jobs:
-  build:
+  test:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
 
-      - name: Setup Node.js
-        uses: actions/setup-node@v5
+      - uses: actions/setup-node@v5
         with:
-          node-version: 20
-          cache: "npm"
+          node-version: 24
 
       - name: Install dependencies
-        run: npm install
+        run: npm ci   # requires package-lock.json
 
-      - name: Install Playwright browsers
+      - name: Install browsers
         run: npm run prepare
-
-      - name: Build TypeScript
-        run: npm run build
 
       - name: Run tests
         run: npm test
 
-      - name: Upload report artifacts
+      - name: Upload reports
+        if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: test-reports
+          name: reports
           path: |
             playwright-report
             test-results
-            allure-results
             logs
